@@ -1,0 +1,21 @@
+# Ignore Node dependencies
+node_modules/
+npm-debug.log
+yarn-error.log
+
+# Ignore system files
+.DS_Store
+Thumbs.db
+
+# Ignore local environment config (if you add one later)
+.env
+.env.local
+
+# IMPORTANT: For WPMU DEV Hosting (Simplest Workflow)
+# We DO NOT ignore 'dist/' or 'vendor/' because the hosting server
+# will not run 'npm run build' or 'composer install' for you.
+# We must commit these folders to Git.
+
+# If you were using a CI/CD pipeline (GitHub Actions), you would uncomment these:
+# /dist
+# /vendor

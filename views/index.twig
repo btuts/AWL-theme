@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html {{ site.language_attributes }}>
+<head>
+    <meta charset="{{ site.charset }}">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ site.title }}</title>
+    {{ function('wp_head') }}
+</head>
+<body class="{{ body_class }}">
+    <div class="container mx-auto p-4">
+        <header class="mb-8">
+            <h1 class="text-4xl font-bold text-blue-600">{{ site.title }}</h1>
+            <p class="text-gray-600">{{ site.description }}</p>
+        </header>
+
+        <main>
+            {% for post in posts %}
+                <article class="mb-8 p-6 bg-white rounded-lg shadow-md">
+                    <h2 class="text-2xl font-semibold mb-2">
+                        <a href="{{ post.link }}" class="hover:text-blue-500">{{ post.title }}</a>
+                    </h2>
+                    <div class="prose">
+                        {{ post.preview }}
+                    </div>
+                </article>
+            {% endfor %}
+        </main>
+
+        <footer class="mt-12 pt-6 border-t border-gray-200 text-center text-gray-500">
+            &copy; {{ "now"|date("Y") }} {{ site.title }}
+        </footer>
+    </div>
+
+    
+
+    {{ function('wp_footer') }}
+</body>
+</html>

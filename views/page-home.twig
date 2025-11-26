@@ -1,0 +1,11 @@
+{% extends "base.twig" %}
+
+{% block content %}
+    <article class="bg-white rounded-lg shadow-lg p-8">
+        <h1 class="text-4xl font-bold mb-6 text-gray-800">{{ post.title }}</h1>
+        
+        <div class="prose max-w-none text-gray-700 leading-relaxed">
+            {{ post.content }}
+        </div>
+    </article>
+{% endblock %}

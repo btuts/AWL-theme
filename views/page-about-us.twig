@@ -1,0 +1,35 @@
+{% extends "base.twig" %}
+
+{% block content %}
+    <article class="bg-white rounded-lg shadow-lg p-8">
+        <h1 class="text-4xl font-bold mb-6 text-gray-800">{{ post.title }}</h1>
+        
+        
+
+        {# Flexible Content Loop #}
+        {% for block in post.meta('about_us_page_content') %}
+            
+            {# Check for specific layout name (replace 'intro_block' with your actual layout name) #}
+            {% if block.acf_fc_layout == 'text_and_images' %}
+                <div class="mt-8">
+                    <div class="prose max-w-none mb-6">
+                        {{ block.intro_text }}
+                    </div>
+
+                    {% if block.images %}
+                        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                            {% for item in block.images %}
+                                {# Access the sub-field 'image' from the repeater row #}
+                                {% set image = item.image %}
+                                {% if image %}
+                                    <img src="{{ image.url }}" alt="{{ image.alt }}" class="w-full h-auto rounded shadow-md" />
+                                {% endif %}
+                            {% endfor %}
+                        </div>
+                    {% endif %}
+                </div>
+            {% endif %}
+
+        {% endfor %}
+    </article>
+{% endblock %}

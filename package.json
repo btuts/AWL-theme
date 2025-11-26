@@ -1,0 +1,29 @@
+{
+  "name": "wordpress-timber-tailwind-theme",
+  "version": "1.0.0",
+  "description": "Custom WordPress theme with Timber, Tailwind CSS, and Alpine.js",
+  "type": "module",
+  "main": "index.php",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build"
+  },
+  "keywords": [
+    "wordpress",
+    "timber",
+    "tailwind",
+    "alpinejs"
+  ],
+  "author": "",
+  "license": "ISC",
+  "devDependencies": {
+    "@tailwindcss/typography": "^0.5.19",
+    "autoprefixer": "^10.4.16",
+    "postcss": "^8.4.31",
+    "tailwindcss": "^3.3.5",
+    "vite": "^5.0.0"
+  },
+  "dependencies": {
+    "alpinejs": "^3.13.2"
+  }
+}
