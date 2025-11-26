@@ -19,3 +19,6 @@ Thumbs.db
 # If you were using a CI/CD pipeline (GitHub Actions), you would uncomment these:
 # /dist
 # /vendor
+
+# Ignore Timber's Twig cache
+twig-cache/
