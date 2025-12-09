@@ -1,11 +1,187 @@
 {% extends "base.twig" %}
 
 {% block content %}
-    <article class="bg-white rounded-lg shadow-lg p-8">
-        <h1 class="text-4xl font-bold mb-6 text-gray-800">{{ post.title }}</h1>
-        
-        <div class="prose max-w-none text-gray-700 leading-relaxed">
-            {{ post.content }}
-        </div>
-    </article>
+
+{% set content_blocks = function('get_field', 'home_page_content') %}
+{% if content_blocks %}
+	{% for block in content_blocks %}
+		
+		{% if block.acf_fc_layout == 'hero' %}
+	<section class="hero-section relative w-full">
+	{# Background Image #}
+	{% if block.background_image %}
+		<img 
+			src="{{ block.background_image.url }}" 
+			alt="{{ block.background_image.alt }}" 
+			class="w-full h-auto object-cover"
+		/>
+	{% endif %}
+	
+	{# Centered Heading Overlay #}
+	{% if block.heading %}
+		<div class="absolute inset-0 flex items-start justify-center pt-8">
+			<h2 class="text-lemon lg:text-[225px] xl:text-[275px] 2xl:text-[315px] text-center leading-[250px] font-ownersxxnarrow font-bold">
+				{{ block.heading }}
+			</h2>
+		</div>
+	{% endif %}
+	
+	{# Left-side Overlay Image #}
+	{% if block.overlay_image %}
+		<div class="absolute inset-0 flex items-end justify-start pl-8">
+			<img 
+				src="{{ block.overlay_image.url }}" 
+				alt="{{ block.overlay_image.alt }}" 
+				class="w-1/2 h-auto"
+			/>
+		</div>
+	{% endif %}
+</section>
+	
+{% elseif block.acf_fc_layout == 'intro_text' %}
+			<section class="intro-text bg-ivory">
+             <div class=" max-w-7xl mx-auto pt-12"><img src="{{ function('get_template_directory_uri') }}/resources/images/home-hero-icon.svg" alt="News" class="w-12 h-12 mt-2">
+ </div>
+				<div class="flex max-w-7xl gap-8 justify-between mx-auto pb-12 pt-1">
+                <div class="w-6/12">
+                              <h1>{{ block.heading }}</h1></div>
+				<div class="w-6/12 body-1">
+                {{ block.paragraph }}</div>
+                </div>
+			</section>
+			
+		{% elseif block.acf_fc_layout == 'video' %}
+			<section class="video-section w-full mx-auto pt-10 pb-8">
+				<div class="rounded-3xl max-w-7xl overflow-hidden mx-auto">
+					{{ block.video_embed_code|raw }}
+				</div>
+			</section>
+			
+		{% elseif block.acf_fc_layout == 'three_column_info_boxes' %}
+	<section class="three-column-info-boxes pt-20 pb-12 px-4 w-full">
+		<div class="max-w-7xl  mx-auto ">
+			<h2 class="text-blue ml-12 mb-12">{{ block.section_heading }}</h2>
+			
+			{% if block.info_box %}
+				<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+					{% for box in block.info_box %}
+						<div class="info-box flex flex-col">
+							{% if box.heading_above_image %}
+								<h3 class="text-xl font-semibold mb-4 text-ash pl-12" >
+									{{ box.heading_above_image }}
+								</h3>
+							{% endif %}
+							
+							<div class="relative rounded-3xl overflow-hidden group">
+								{% if box.image %}
+									<img src="{{ box.image.url }}" alt="{{ box.image.alt }}" class="w-full h-auto object-cover" />
+									{# Optional dark overlay for better text readability #}
+									<div class="absolute inset-0 bg-black bg-opacity-10"></div>
+								{% endif %}
+								
+								<div class="absolute inset-0 p-6 flex flex-col justify-end">
+									<h4 class="text-[40px] font-bold mb-3 pl-6 {{ box.heading_and_box_color == 'lemon' ? 'text-lemon font-ownersnarrow text-[90px] mb-20 leading-[90px]' : 'text-white' }}">
+										{{ box.heading }}
+									</h4>
+									<div class="{{ box.heading_and_box_color == 'lemon' ? 'bg-lemon' : 'bg-white' }} px-8 py-4 rounded-2xl"><p class="body-2 pb-0 text-ash">{{ box.paragraph }}</p></div>
+								</div>
+							</div>
+						</div>
+					{% endfor %}
+				</div>
+			{% endif %}
+		</div>
+	</section>
+			
+		{% elseif block.acf_fc_layout == 'priority_campaign' %}
+			<section class="priority-campaign relative w-full overflow-hidden">
+				{% set background_image = block.background_image %}
+				{% if background_image %}
+					<img src="{{ background_image.url }}" alt="{{ background_image.alt }}" class="w-full h-auto block" />
+				{% endif %}
+				
+				{# Section heading at top #}
+				<div class="absolute top-0 left-0 right-0 pt-12 px-4">
+					<div class="max-w-7xl mx-auto">
+						<div class="flex items-start gap-4 ml-6">
+							<img src="{{ function('get_template_directory_uri') }}/resources/images/priority-icon.svg" alt="" class="w-12 h-12 mt-2">
+							<h1 class="text-ash">{{ block.section_heading }}</h1>
+						</div>
+					</div>
+				</div>
+				
+				{# White box at bottom left #}
+				<div class="absolute bottom-0 left-0 right-0 px-4">
+					<div class="max-w-7xl mx-auto">
+						<div class="w-[48%] bg-white mx-6 mb-10 p-12 rounded-3xl min-h-[420px] flex flex-col justify-between">
+							<div>
+								<h3 class=" text-ash mb-4">{{ block.box_heading }}</h3>
+								<div class="body-2 text-ash mb-8">{{ block.box_paragraph }}</div>
+							</div>
+							{% if block.button %}
+								<div>
+									<a href="{{ block.button.url }}" target="{{ block.button.target }}" class="rounded-full text-center leading-7 hover:bg-blue hover:text-white transition font-ownerswide text-xl md:text-2xl font-bold bg-lemon py-4 px-12 color-ash">{{ block.button.title }}</a>
+								</div>
+							{% endif %}
+						</div>
+					</div>
+				</div>
+			</section>
+			
+		{% elseif block.acf_fc_layout == 'news_section' %}
+			<section class="news-section py-20 px-4">
+				<div class="max-w-7xl mx-auto">
+					<div class="flex justify-between gap-10 mb-10">
+						<div class="font-ownerswide font-bold text-[60px] text-black flex items-start gap-4">
+							{% if block.heading_icon %}
+								<img src="{{ block.heading_icon.url }}" alt="{{ block.heading_icon.alt }}" class="w-12 h-12 mt-2">
+							{% endif %}
+							{{ block.section_heading }}
+						</div>
+					</div>
+					
+					{% set recent_posts = function('get_posts', {
+						'post_type': 'post',
+						'posts_per_page': 2,
+						'category_name': 'front-page',
+						'orderby': 'date',
+						'order': 'DESC'
+					}) %}
+					
+					{% if recent_posts %}
+						<div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+							{% for post in recent_posts %}
+								{% set permalink = function('get_permalink', post.ID) %}
+								{% set thumbnail = function('get_the_post_thumbnail_url', post.ID, 'large') %}
+								<a href="{{ permalink }}" class="news-card bg-white flex flex-col group cursor-pointer">
+									{% if thumbnail %}
+										<img src="{{ thumbnail }}" alt="{{ post.post_title }}" class="w-full aspect-[1.65/1] object-cover rounded-3xl">
+									{% endif %}
+									<div class="p-8 flex flex-col flex-grow justify-between">
+										<div>
+											<h4 class="font-ownerswide font-bold text-[24px] leading-[32px] mb-4 text-ash group-hover:text-fireweed transition">
+												{{ post.post_title }}
+											</h4>
+											<p class="body-2 text-ash mb-4">
+												{{ post.post_excerpt ?: function('wp_trim_words', post.post_content, 25) }}
+											</p>
+										</div>
+										<span class="text-fireweed text-xl font-intertight border-b-2 border-b-fireweed font-bold group-hover:text-blue group-hover:border-b-blue transition inline-flex items-start self-start">
+											READ MORE<i class="fa-sharp fa-solid fa-arrow-up-right text-[15px] ml-1 mt-[5px]"></i>
+										</span>
+									</div>
+								</a>
+							{% endfor %}
+						</div>
+					{% else %}
+						<p class="text-center text-gray-500">No posts found.</p>
+					{% endif %}
+				</div>
+			</section>
+			
+		{% endif %}
+		
+	{% endfor %}
+{% endif %}
+
 {% endblock %}

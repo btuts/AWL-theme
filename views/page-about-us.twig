@@ -1,35 +1,203 @@
 {% extends "base.twig" %}
 
+{# Macro for person card - used by both staff and board sections #}
+{% macro personCard(photo, name, role_title, bio) %}
+  <div 
+    class="bg-white rounded-3xl p-8 flex flex-col cursor-pointer group"
+    @click="openModal('{{ bio|e('js') }}', '{{ name|e('js') }}', '{{ role_title|e('js') }}')"
+  >
+    {% if photo %}
+      <img 
+        src="{{ photo.url }}" 
+        alt="{{ photo.alt }}"
+        class="w-full aspect-square object-cover rounded-2xl mb-8"
+      >
+    {% endif %}
+    <div class="flex flex-col flex-grow justify-between">
+      <div>
+        <div class="font-28 mb-2">{{ name }}</div>
+        <div class="font-18 mb-7">{{ role_title }}</div>
+      </div>
+      <div class="text-center">
+        <span class="text-fireweed font-intertight text-xl font-bold border-b-2 border-b-fireweed inline-flex items-start group-hover:text-blue group-hover:border-b-blue transition">
+          READ BIO<i class="fa-sharp fa-solid fa-arrow-up-right text-[15px] ml-[1px] mt-[6px]"></i>
+        </span>
+      </div>
+    </div>
+  </div>
+{% endmacro %}
+
 {% block content %}
-    <article class="bg-white rounded-lg shadow-lg p-8">
-        <h1 class="text-4xl font-bold mb-6 text-gray-800">{{ post.title }}</h1>
+  <div class="page-content">
+    {% if page_content %}
+      {% for section in page_content %}
         
-        
-
-        {# Flexible Content Loop #}
-        {% for block in post.meta('about_us_page_content') %}
-            
-            {# Check for specific layout name (replace 'intro_block' with your actual layout name) #}
-            {% if block.acf_fc_layout == 'text_and_images' %}
-                <div class="mt-8">
-                    <div class="prose max-w-none mb-6">
-                        {{ block.intro_text }}
-                    </div>
-
-                    {% if block.images %}
-                        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
-                            {% for item in block.images %}
-                                {# Access the sub-field 'image' from the repeater row #}
-                                {% set image = item.image %}
-                                {% if image %}
-                                    <img src="{{ image.url }}" alt="{{ image.alt }}" class="w-full h-auto rounded shadow-md" />
-                                {% endif %}
-                            {% endfor %}
-                        </div>
-                    {% endif %}
-                </div>
+        {# Hero Section #}
+        {% if section.acf_fc_layout == 'hero' %}
+          <section class="hero relative w-full ">
+            {% if section.bg_image %}
+              <img 
+                src="{{ section.bg_image.url }}" 
+                alt="{{ section.bg_image.alt }}"
+                class="w-full h-auto block"
+              >
             {% endif %}
-
-        {% endfor %}
-    </article>
+            <div class="absolute inset-0 bg-black/10"></div>
+            <div class="absolute inset-0 flex items-end pb-[6%]">
+      <div class="container mx-auto px-4 max-w-7xl">
+        <h1 class="text-lemon">{{ section.title }}</h1>
+      </div>
+    </div>
+          </section>
+        
+        {# Intro Text Section #}
+        {% elseif section.acf_fc_layout == 'intro_text' %}
+          <section class="intro-text py-20 bg-ivory">
+            <div class="container mx-auto px-4 max-w-4xl">
+              <h3 class="mb-6">{{ section.heading }}</h3>
+              <div class="body-1 text-ash">{{ section.paragraph }}</div>
+            </div>
+          </section>
+        
+        {# Info Boxes Section #}
+        {% elseif section.acf_fc_layout == 'info_boxes' %}
+          <section class="info-boxes ">
+            <div class="w-full">
+              <div class="flex flex-col gap-8">
+                {% for box in section.info_box %}
+                  <div class="info-box lg:relative overflow-hidden">
+                    {% if box.image %}
+                      <img 
+                        src="{{ box.image.url }}" 
+                        alt="{{ box.image.alt }}"
+                        class="w-full h-auto object-cover"
+                      >
+                    {% endif %}
+                    <div class="w-full lg:absolute lg:bottom-0 px-4 lg:px-8 py-6 lg:py-10 lg:w-1/2 {{ box.box_alignment == 'right' ? 'lg:right-0' : 'lg:left-0' }}">
+                      <div class="bg-white rounded-2xl pl-8 pt-2 lg:pt-8 pb-4 pr-8">
+                        <h2 class="text-blue uppercase mb-0 lg:mb-3">{{ box.heading }}</h2>
+                        <h3 class="text-[20px] leading-[30px] lg:text-[30px] lg:leading-[40px] font-ownerswide font-bold mb-3">{{ box.paragraph }}</h3>
+                      </div>
+                    </div>
+                  </div>
+                {% endfor %}
+              </div>
+            </div>
+          </section>
+        
+        {# Staff and Board Accordion Section #}
+        {% elseif section.acf_fc_layout == 'staff_and_board_accordion' %}
+          <section class="accordion">
+            <div class="mx-auto w-full">
+              {% for item in section.accordion_item %}
+                <div class="accordion-item" x-data="{ 
+                    open: false, 
+                    showModal: false,
+                    activeBio: '', 
+                    activeName: '', 
+                    activeRole: '',
+                    openModal(bio, name, role) {
+                      this.activeBio = bio;
+                      this.activeName = name;
+                      this.activeRole = role;
+                      this.showModal = true;
+                    },
+                    closeModal() {
+                      this.showModal = false;
+                    }
+                  }">
+                  <button 
+                    @click="open = !open" 
+                    class="w-full flex justify-between items-center text-left text-2xl font-bold p-8 bg-white"
+                  >
+                    <div class="flex items-center gap-3">
+                      {% if item.select_post_type == 'staff' %}
+                        <img src="{{ function('get_template_directory_uri') }}/resources/images/staff-icon.svg" alt="Staff" class="w-8 h-8">
+                      {% elseif item.select_post_type == 'board' %}
+                        <img src="{{ function('get_template_directory_uri') }}/resources/images/board-icon.svg" alt="Board" class="w-8 h-8">
+                      {% endif %}
+                      <h1>{{ item.section_title }}</h1>
+                    </div>
+                    <i class="fa-light fa-plus text-4xl text-fireweed" x-show="!open"></i>
+                    <i class="fa-light fa-minus text-4xl text-fireweed" x-show="open"></i>
+                  </button>
+                  <div 
+                    x-show="open" 
+                    x-collapse
+                    class="bg-ivory "
+                  >
+                    {% if item.select_post_type == 'staff' %}
+                      {% set people = function('get_posts', {
+                        'post_type': 'staff',
+                        'posts_per_page': -1,
+                        'orderby': 'menu_order',
+                        'order': 'ASC'
+                      }) %}
+                    {% elseif item.select_post_type == 'board' %}
+                      {% set people = function('get_posts', {
+                        'post_type': 'board_member',
+                        'posts_per_page': -1,
+                        'orderby': 'menu_order',
+                        'order': 'ASC'
+                      }) %}
+                    {% endif %}
+                    
+                    {% if people %}
+                      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-10 max-w-7xl text-center mx-auto py-12">
+                        {% for person in people %}
+                          {% set photo = function('get_field', 'photo', person.ID) %}
+                          {% set name = function('get_field', 'name', person.ID) %}
+                          {% set role_title = function('get_field', 'role_title', person.ID) %}
+                          {% set bio = function('get_field', 'bio', person.ID) %}
+                          {{ _self.personCard(photo, name, role_title, bio) }}
+                        {% endfor %}
+                      </div>
+                    {% endif %}
+                  </div>
+                  
+                  {# Bio Modal #}
+                  <template x-teleport="body">
+                    <div 
+                      x-show="showModal"
+                      x-transition:enter="transition ease-out duration-300"
+                      x-transition:enter-start="opacity-0"
+                      x-transition:enter-end="opacity-100"
+                      x-transition:leave="transition ease-in duration-200"
+                      x-transition:leave-start="opacity-100"
+                      x-transition:leave-end="opacity-0"
+                      class="fixed inset-0 z-50 flex items-center justify-center p-4"
+                    >
+                      {# Overlay - clicking this closes modal #}
+                      <div 
+                        class="absolute inset-0 bg-black/50"
+                        @click="closeModal()"
+                      ></div>
+                      
+                      {# Modal Content #}
+                      <div 
+                        class="relative bg-white rounded-lg max-w-2xl w-full max-h-[80vh] overflow-y-auto p-8 z-10"
+                      >
+                        <button 
+                          @click="closeModal()"
+                          class="absolute top-4 right-4 text-gray-500 hover:text-gray-700"
+                        >
+                          <i class="fa-solid fa-xmark text-2xl"></i>
+                        </button>
+                        <div class="font-28 mb-2" x-text="activeName"></div>
+                        
+                        <div class="font-18 mb-7" x-text="activeRole"></div>
+                        <div class="body-3" x-html="activeBio"></div>
+                      </div>
+                    </div>
+                  </template>
+                </div>
+              {% endfor %}
+            </div>
+          </section>
+        
+        {% endif %}
+        
+      {% endfor %}
+    {% endif %}
+  </div>
 {% endblock %}

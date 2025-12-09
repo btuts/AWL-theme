@@ -17,6 +17,10 @@ export default defineConfig({
     // Required for the backend to be able to serve the assets during dev
     origin: 'http://localhost:5173',
     strictPort: true,
-    port: 5173
+    port: 5173,
+    cors: true,
+    headers: {
+      'Access-Control-Allow-Origin': '*',
+    },
   },
 });

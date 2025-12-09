@@ -1,3 +1,87 @@
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
+
+/* Alpine.js cloak - hide elements until Alpine initializes */
+[x-cloak] {
+    display: none !important;
+}
+
+@layer base {
+
+     p {
+    @apply pb-5;
+  }
+
+	h1 {
+		@apply font-ownerswide font-bold text-[42px] leading-[48px] md:text-[60px] md:leading-[70px] lg:text-[60px] lg:leading-[68px];
+	}
+
+	h2 {
+		@apply font-ownersxxnarrow font-bold text-[65px] leading-[75px] lg:text-[118px] lg:leading-[100px];
+	}
+
+	h3 {
+		@apply font-ownerswide font-bold text-[28px] leading-[35px] md:text-[40px] md:leading-[50px];
+	}
+
+	h4 {
+		@apply font-ownerswide font-bold text-[18px] leading-[26px] md:text-[22px] md:leading-[32px] lg:text-[26px] lg:leading-[36px];
+	}
+
+	h5 {
+		@apply font-owners font-bold text-[16px] leading-[22px] md:text-[20px] md:leading-[26px];
+    }
+
+}
+
+@layer components {
+
+	.font-28{
+		@apply font-ownerswide font-bold text-[28px] leading-[35px];
+	}
+
+	.font-18{
+		@apply font-intertight font-normal text-[18px] leading-[28px];
+		
+	}
+
+    /* body variants as classes (use <p class="body-1"> or .body-1 on any element) */
+		.body-1,
+	p.body-1, .body-1 p {
+		@apply font-intertight font-normal text-[18px] leading-[28px] lg:text-[28px] lg:leading-[45px];
+	}
+    
+    .body-2,
+	p.body-2, .body-2 p {
+		@apply font-intertight font-normal text-[16px] leading-[26px] md:text-[16px] md:leading-[26px] lg:text-[18px] lg:leading-[28px];
+	}
+
+	 .body-3,
+	p.body-3, .body-3 p {
+		@apply font-intertight font-normal text-[13px] leading-[23px] lg:text-[15px] lg:leading-[25px];
+	}
+
+    li.donate-nav-btn {
+    @apply bg-lemon hover:bg-fireweed transition rounded-full ;
+}
+
+li.donate-nav-btn a {
+    @apply block py-4 px-5 text-ash hover:text-white w-full h-full;
+}
+
+.current-menu-item a, .current-menu-item a:hover {
+@apply text-fireweed underline; 
+}
+
+/* Mobile Menu Styles */
+.mobile-menu li a {
+    @apply text-ash hover:text-fireweed transition py-2 block;
+}
+
+.mobile-menu .current-menu-item a {
+    @apply text-fireweed;
+}
+
+
+}

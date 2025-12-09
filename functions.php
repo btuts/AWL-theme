@@ -8,6 +8,7 @@ class StarterSite extends Timber\Site {
 	public function __construct() {
 		add_action( 'after_setup_theme', array( $this, 'theme_supports' ) );
 		add_action( 'wp_enqueue_scripts', array( $this, 'enqueue_assets' ) );
+		add_action( 'init', array( $this, 'register_post_types' ) );
 		add_filter( 'timber/context', array( $this, 'add_to_context' ) );
 		parent::__construct();
 	}
@@ -21,8 +22,37 @@ class StarterSite extends Timber\Site {
 		return $context;
 	}
 
+	public function register_post_types() {
+		// Register Staff Post Type
+		register_post_type( 'staff', array(
+			'labels' => array(
+				'name' => __( 'Staff', 'awl-theme' ),
+				'singular_name' => __( 'Staff Member', 'awl-theme' ),
+			),
+			'public' => true,
+			'has_archive' => true,
+			'rewrite' => array( 'slug' => 'staff' ),
+			'supports' => array( 'title', 'editor', 'thumbnail', 'excerpt' ),
+			'menu_icon' => 'dashicons-groups',
+		) );
+
+		// Register Board of Directors Post Type
+		register_post_type( 'board_member', array(
+			'labels' => array(
+				'name' => __( 'Board of Directors', 'awl-theme' ),
+				'singular_name' => __( 'Board Member', 'awl-theme' ),
+			),
+			'public' => true,
+			'has_archive' => true,
+			'rewrite' => array( 'slug' => 'board-of-directors' ),
+			'supports' => array( 'title', 'editor', 'thumbnail', 'excerpt' ),
+			'menu_icon' => 'dashicons-businessman',
+		) );
+	}
+
 	public function theme_supports() {
 		add_theme_support( 'menus' );
+		add_theme_support( 'post-thumbnails' );
 		register_nav_menus( array(
 			'primary' => 'Main Menu',
 			'mobile' => 'Mobile Menu',
@@ -38,6 +68,17 @@ class StarterSite extends Timber\Site {
 	}
 
 	public function enqueue_assets() {
+        // Enqueue TypeKit
+        wp_enqueue_style( 'typekit-fonts', 'https://use.typekit.net/acr7uad.css', [], null );
+
+        // Enqueue Font Awesome
+        wp_enqueue_script( 'font-awesome', 'https://kit.fontawesome.com/4c9fcba52e.js', [], null, false );
+        wp_script_add_data( 'font-awesome', 'crossorigin', 'anonymous' );
+
+        // Enqueue Swiper
+        wp_enqueue_style( 'swiper-css', 'https://cdn.jsdelivr.net/npm/swiper@12/swiper-bundle.min.css', [], null );
+        wp_enqueue_script( 'swiper-js', 'https://cdn.jsdelivr.net/npm/swiper@12/swiper-bundle.min.js', [], null, false );
+
         // Simple check for development mode. 
         // In a real setup, you might check WP_ENV or a specific constant.
         // For this starter, we'll check if the Vite dev server is likely running 
@@ -49,8 +90,16 @@ class StarterSite extends Timber\Site {
             // Development: Load from Vite dev server
             // Note: You need to ensure the Vite server is running (npm run dev)
             wp_enqueue_script('vite-client', 'http://localhost:5173/@vite/client', [], null, true);
-            wp_enqueue_script('theme-js', 'http://localhost:5173/resources/js/app.js', [], null, true);
+            wp_enqueue_script('theme-js', 'http://localhost:5173/resources/js/app.js', ['swiper-js'], null, true);
             wp_enqueue_style('theme-css', 'http://localhost:5173/resources/css/app.css', [], null);
+            
+            // Add type="module" to Vite scripts
+            add_filter('script_loader_tag', function($tag, $handle) {
+                if ($handle === 'vite-client' || $handle === 'theme-js') {
+                    return str_replace('<script ', '<script type="module" ', $tag);
+                }
+                return $tag;
+            }, 10, 2);
         } else {
             // Production: Load from manifest
             $manifest_path = get_theme_file_path('dist/.vite/manifest.json');

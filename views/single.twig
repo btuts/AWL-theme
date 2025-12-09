@@ -1,0 +1,104 @@
+{% extends "base.twig" %}
+
+{% block content %}
+<article class="single-post">
+	{# Hero Section with Featured Image #}
+	{% if post.thumbnail %}
+		<section class="hero relative w-full">
+			<img 
+				src="{{ post.thumbnail.src('full') }}" 
+				alt="{{ post.title }}"
+				class="w-full h-[500px] object-cover"
+			>
+			<div class="absolute inset-0 bg-black/30"></div>
+			<div class="absolute inset-0 flex items-end pb-16">
+				<div class="container mx-auto px-4 max-w-4xl">
+					<h1 class="text-lemon">{{ post.title }}</h1>
+				</div>
+			</div>
+		</section>
+	{% else %}
+		<section class="hero bg-depths py-20">
+			<div class="container mx-auto px-4 max-w-4xl">
+				<h1 class="text-lemon">{{ post.title }}</h1>
+			</div>
+		</section>
+	{% endif %}
+
+	{# Post Meta #}
+	<section class="post-meta bg-ivory py-8">
+		<div class="container mx-auto px-4 max-w-4xl">
+			<div class="flex flex-wrap gap-4 items-center text-ash font-intertight">
+				<span class="flex items-center gap-2">
+					<i class="fa-regular fa-calendar"></i>
+					{{ post.date }}
+				</span>
+				{% if post.author %}
+					<span class="flex items-center gap-2">
+						<i class="fa-regular fa-user"></i>
+						{{ post.author.name }}
+					</span>
+				{% endif %}
+				{% if post.categories %}
+					<span class="flex items-center gap-2">
+						<i class="fa-regular fa-folder"></i>
+						{% for category in post.categories %}
+							<a href="{{ category.link }}" class="text-fireweed hover:text-blue transition">{{ category.name }}</a>{% if not loop.last %}, {% endif %}
+						{% endfor %}
+					</span>
+				{% endif %}
+			</div>
+		</div>
+	</section>
+
+	{# Post Content #}
+	<section class="post-content py-16">
+		<div class="container mx-auto px-4 max-w-4xl">
+			<div class="prose prose-lg max-w-none body-2 text-ash 
+				[&_h2]:font-ownerswide [&_h2]:text-[32px] [&_h2]:leading-[40px] [&_h2]:mb-6 [&_h2]:mt-10
+				[&_h3]:font-ownerswide [&_h3]:text-[24px] [&_h3]:leading-[32px] [&_h3]:mb-4 [&_h3]:mt-8
+				[&_h4]:font-ownerswide [&_h4]:text-[20px] [&_h4]:leading-[28px] [&_h4]:mb-4 [&_h4]:mt-6
+				[&_a]:text-fireweed [&_a:hover]:text-blue [&_a]:transition
+				[&_blockquote]:border-l-4 [&_blockquote]:border-fireweed [&_blockquote]:pl-6 [&_blockquote]:italic
+				[&_img]:rounded-3xl [&_img]:my-8
+				[&_ul]:list-disc [&_ul]:pl-6
+				[&_ol]:list-decimal [&_ol]:pl-6
+			">
+				{{ post.content }}
+			</div>
+		</div>
+	</section>
+
+	{# Post Navigation #}
+	<section class="post-navigation bg-ivory py-12">
+		<div class="container mx-auto px-4 max-w-4xl">
+			<div class="flex justify-between items-center">
+				{% set prev_post = post.prev %}
+				{% set next_post = post.next %}
+				
+				{% if prev_post %}
+					<a href="{{ prev_post.link }}" class="flex items-center gap-3 text-ash hover:text-fireweed transition group">
+						<i class="fa-regular fa-arrow-left text-2xl group-hover:-translate-x-1 transition-transform"></i>
+						<div>
+							<div class="text-sm font-intertight uppercase">Previous</div>
+							<div class="font-ownerswide font-bold">{{ prev_post.title|slice(0, 30) }}{% if prev_post.title|length > 30 %}...{% endif %}</div>
+						</div>
+					</a>
+				{% else %}
+					<div></div>
+				{% endif %}
+				
+				{% if next_post %}
+					<a href="{{ next_post.link }}" class="flex items-center gap-3 text-ash hover:text-fireweed transition group text-right">
+						<div>
+							<div class="text-sm font-intertight uppercase">Next</div>
+							<div class="font-ownerswide font-bold">{{ next_post.title|slice(0, 30) }}{% if next_post.title|length > 30 %}...{% endif %}</div>
+						</div>
+						<i class="fa-regular fa-arrow-right text-2xl group-hover:translate-x-1 transition-transform"></i>
+					</a>
+				{% endif %}
+			</div>
+		</div>
+	</section>
+</article>
+{% endblock %}

@@ -1,0 +1,17 @@
+{% extends "base.twig" %}
+
+{% block content %}
+<article class="page-content">
+	<section class="hero py-20 px-4">
+		<div class="max-w-7xl mx-auto">
+			<h1 class="font-ownerswide font-bold text-[60px] text-black">{{ post.title }}</h1>
+		</div>
+	</section>
+
+	<section class="content py-12 px-4">
+		<div class="max-w-4xl mx-auto prose prose-lg">
+			{{ post.content }}
+		</div>
+	</section>
+</article>
+{% endblock %}
