@@ -7,17 +7,19 @@ yarn-error.log
 .DS_Store
 Thumbs.db
 
+# Ignore VS Code SFTP config (contains credentials)
+.vscode/sftp.json
+
 # Ignore local environment config (if you add one later)
 .env
 .env.local
 
-# IMPORTANT: For WPMU DEV Hosting (Simplest Workflow)
-# We DO NOT ignore 'dist/' or 'vendor/' because the hosting server
-# will not run 'npm run build' or 'composer install' for you.
-# We must commit these folders to Git.
+# Generated files (rebuild with `npm install && npm run build`)
+# Deploying via FileZilla, not Git, so safe to ignore
+/dist
 
-# If you were using a CI/CD pipeline (GitHub Actions), you would uncomment these:
-# /dist
+# Vendor files (rebuild with `composer install`)
+# Keeping tracked since Timber/Twig is required and rarely changes
 # /vendor
 
 # Ignore Timber's Twig cache
