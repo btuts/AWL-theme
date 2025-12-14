@@ -1,59 +1,30 @@
 {% extends "base.twig" %}
 
 {% block content %}
-<article class="single-post">
-	{# Hero Section with Featured Image #}
-	{% if post.thumbnail %}
-		<section class="hero relative w-full">
-			<img 
-				src="{{ post.thumbnail.src('full') }}" 
-				alt="{{ post.title }}"
-				class="w-full h-[500px] object-cover"
-			>
-			<div class="absolute inset-0 bg-black/30"></div>
-			<div class="absolute inset-0 flex items-end pb-16">
-				<div class="container mx-auto px-4 max-w-4xl">
-					<h1 class="text-lemon">{{ post.title }}</h1>
-				</div>
-			</div>
-		</section>
-	{% else %}
-		<section class="hero bg-depths py-20">
-			<div class="container mx-auto px-4 max-w-4xl">
-				<h1 class="text-lemon">{{ post.title }}</h1>
-			</div>
-		</section>
-	{% endif %}
-
-	{# Post Meta #}
-	<section class="post-meta bg-ivory py-8">
-		<div class="container mx-auto px-4 max-w-4xl">
-			<div class="flex flex-wrap gap-4 items-center text-ash font-intertight">
-				<span class="flex items-center gap-2">
-					<i class="fa-regular fa-calendar"></i>
-					{{ post.date }}
-				</span>
-				{% if post.author %}
-					<span class="flex items-center gap-2">
-						<i class="fa-regular fa-user"></i>
-						{{ post.author.name }}
-					</span>
-				{% endif %}
-				{% if post.categories %}
-					<span class="flex items-center gap-2">
-						<i class="fa-regular fa-folder"></i>
-						{% for category in post.categories %}
-							<a href="{{ category.link }}" class="text-fireweed hover:text-blue transition">{{ category.name }}</a>{% if not loop.last %}, {% endif %}
-						{% endfor %}
-					</span>
-				{% endif %}
-			</div>
+<article class="single-post py-12 md:py-20 px-8 md:px-4">
+	<div class="max-w-4xl mx-auto">
+		{# News Heading with Icon #}
+		<div class="font-ownerswide font-bold text-[24px] md:text-[30px] text-black flex items-center gap-2 mb-8">
+			<img src="{{ function('get_template_directory_uri') }}/resources/images/news-icon.svg" alt="News" class="w-6 h-6">
+			News
 		</div>
-	</section>
 
-	{# Post Content #}
-	<section class="post-content py-16">
-		<div class="container mx-auto px-4 max-w-4xl">
+		{# Article Headline #}
+		<h1 class="font-ownerswide font-bold text-[32px] md:text-[48px] leading-tight text-ash mb-4">{{ post.title }}</h1>
+		
+		{# Post Date #}
+		<p class="font-intertight text-ash mb-4">{{ post.date }}</p>
+
+		{# Featured Image - Full width #}
+		{% if post.thumbnail %}
+			{{ function('wp_get_attachment_image', post.thumbnail.id, 'large', false, {
+				'class': 'w-full aspect-[1.65/1] object-cover rounded-3xl mb-10',
+				'alt': post.title
+			})|raw }}
+		{% endif %}
+
+		{# Post Content - Narrower with padding #}
+		<div class="px-8 md:px-16 lg:px-24">
 			<div class="prose prose-lg max-w-none body-2 text-ash 
 				[&_h2]:font-ownerswide [&_h2]:text-[32px] [&_h2]:leading-[40px] [&_h2]:mb-6 [&_h2]:mt-10
 				[&_h3]:font-ownerswide [&_h3]:text-[24px] [&_h3]:leading-[32px] [&_h3]:mb-4 [&_h3]:mt-8
@@ -67,38 +38,41 @@
 				{{ post.content }}
 			</div>
 		</div>
-	</section>
-
-	{# Post Navigation #}
-	<section class="post-navigation bg-ivory py-12">
-		<div class="container mx-auto px-4 max-w-4xl">
-			<div class="flex justify-between items-center">
-				{% set prev_post = post.prev %}
-				{% set next_post = post.next %}
-				
-				{% if prev_post %}
-					<a href="{{ prev_post.link }}" class="flex items-center gap-3 text-ash hover:text-fireweed transition group">
-						<i class="fa-regular fa-arrow-left text-2xl group-hover:-translate-x-1 transition-transform"></i>
-						<div>
-							<div class="text-sm font-intertight uppercase">Previous</div>
-							<div class="font-ownerswide font-bold">{{ prev_post.title|slice(0, 30) }}{% if prev_post.title|length > 30 %}...{% endif %}</div>
-						</div>
-					</a>
-				{% else %}
-					<div></div>
-				{% endif %}
-				
-				{% if next_post %}
-					<a href="{{ next_post.link }}" class="flex items-center gap-3 text-ash hover:text-fireweed transition group text-right">
-						<div>
-							<div class="text-sm font-intertight uppercase">Next</div>
-							<div class="font-ownerswide font-bold">{{ next_post.title|slice(0, 30) }}{% if next_post.title|length > 30 %}...{% endif %}</div>
-						</div>
-						<i class="fa-regular fa-arrow-right text-2xl group-hover:translate-x-1 transition-transform"></i>
-					</a>
-				{% endif %}
-			</div>
-		</div>
-	</section>
+	</div>
 </article>
+
+{# More News Section #}
+<section class="more-news pt-4 md:pt-6 pb-12 md:pb-20 px-8 md:px-4 bg-ivory">
+	<div class="max-w-7xl mx-auto">
+		<h2 class="font-ownerswide font-bold text-[24px] md:text-[32px] text-ash text-center mb-6">More news</h2>
+		
+		{% set more_posts = function('get_posts', {
+			'post_type': 'post',
+			'posts_per_page': 3,
+			'orderby': 'rand',
+			'exclude': [post.id]
+		}) %}
+		
+		{% if more_posts %}
+			<div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+				{% for item in more_posts %}
+					{% set permalink = function('get_permalink', item.ID) %}
+					<a href="{{ permalink }}" class="news-card flex flex-col cursor-pointer">
+						{% if function('has_post_thumbnail', item.ID) %}
+							{{ function('wp_get_attachment_image', function('get_post_thumbnail_id', item.ID), 'large', false, {
+								'class': 'w-full aspect-[1.65/1] object-cover rounded-3xl',
+								'alt': item.post_title,
+								'loading': 'lazy'
+							})|raw }}
+						{% endif %}
+						<div class="pt-4 px-4 flex flex-col flex-grow">
+							<h4 class="font-ownerswide font-bold text-[20px] leading-[26px] mb-4 text-ash hover:text-blue transition">{{ item.post_title }}</h4>
+							<span class="text-fireweed text-base font-intertight border-b-2 border-b-fireweed font-bold hover:text-blue hover:border-b-blue transition inline-flex items-start self-start mt-auto">READ MORE<i class="fa-sharp fa-solid fa-arrow-up-right text-[12px] ml-1 mt-[4px]"></i></span>
+						</div>
+					</a>
+				{% endfor %}
+			</div>
+		{% endif %}
+	</div>
+</section>
 {% endblock %}

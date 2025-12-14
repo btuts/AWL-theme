@@ -27,12 +27,31 @@ window.addEventListener('load', function() {
 					spaceBetween: 24
 				},
 				1024: {
-					slidesPerView: 2.5,
+					slidesPerView: 2.2,
 					spaceBetween: 24
 				},
 				1280: {
-					slidesPerView: 2.25,
+					slidesPerView: 2.2,
 					spaceBetween: 16
+				}
+			}
+		});
+	}
+
+	// Info boxes swiper (mobile/tablet only)
+	if (typeof Swiper !== 'undefined' && document.querySelector('.info-boxes-swiper')) {
+		new Swiper('.info-boxes-swiper', {
+			slidesPerView: 1,
+			spaceBetween: 16,
+			loop: true,
+			navigation: {
+				nextEl: '#info-boxes-next',
+				prevEl: '#info-boxes-prev',
+			},
+			breakpoints: {
+				768: {
+					slidesPerView: 2,
+					spaceBetween: 0
 				}
 			}
 		});

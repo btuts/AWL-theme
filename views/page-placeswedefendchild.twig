@@ -11,24 +11,28 @@
 	{% set background_image = block.background_image %}
 	{% if background_image %}
 		<div class="inset-0 z-0 aspect-[2.23/1]">
-			<img src="{{ background_image.url }}" alt="{{ background_image.alt }}" class="w-full h-full object-cover" />
+			{{ function('wp_get_attachment_image', background_image.ID, 'full', false, {
+				'class': 'w-full h-full object-cover',
+				'alt': background_image.alt,
+				'fetchpriority': 'high'
+			})|raw }}
 		</div>
 	{% endif %}
 	
 	<div class="absolute max-w-7xl z-10 text-white  px-4 mx-auto left-2/12 -translate-x-2/12 pb-24">
-		<div class="w-full sm:w-9/12 md:w-8/12"><h1 class="text-lemon font-ownersxwide sm:text-3xl md:text-5xl lg:text-5xl xl:text-6xl text-left font-bold">{{ block.title }}</h1></div>
+		<div class="w-full sm:w-9/12 md:w-8/12"><h1 class="text-lemon font-ownersxwide text-2xl sm:text-3xl md:text-5xl lg:text-5xl xl:text-6xl text-left font-bold">{{ block.title }}</h1></div>
 	</div>
 </div>
 			
 		{% elseif block.acf_fc_layout == 'intro_text' %}
-			      <div class="intro-text pt-28 pb-28 w-full mx-auto px-4 bg-ivory">
-               <div class="w-10/12 sm:w-10/12 md:w-8/12 lg:w-6/12 mx-auto ">
-                <h3 class="text-3xl font-bold mb-4 font-ownerswide">{{ block.heading }}</h3>
-                <div class="body-2 max-w-none mb-16">
+			      <div class="intro-text py-12 md:py-20 w-full mx-auto bg-ivory">
+               <div class="container mx-auto px-8 md:px-4 max-w-4xl">
+                <h3 class="mb-6">{{ block.heading }}</h3>
+                <div class="body-1 text-ash">
                     {{ block.paragraph }}
                 </div>
                 	{% if block.button %}
-					<div class="text-center"><a href="{{ block.button.url }}" class="rounded-full text-center leading-[80px] font-ownerswide text-2xl font-bold bg-depths py-6 px-10 text-lemon mt-24 hover:text-depths hover:bg-lemon transition" target="{{ block.button.target }}">{{ block.button.title }}</a></div>
+					<div class="text-center mt-12"><a href="{{ block.button.url }}" class="rounded-full text-center leading-[80px] font-ownerswide text-2xl font-bold bg-depths py-6 px-10 text-lemon hover:text-depths hover:bg-lemon transition" target="{{ block.button.target }}">{{ block.button.title }}</a></div>
 				{% endif %}
                 </div>
             </div>
@@ -36,7 +40,10 @@
 		{% elseif block.acf_fc_layout == 'full_width_image' %}
 			<section class="full-width-image">
 				{% if block.image %}
-					<img src="{{ block.image.url }}" alt="{{ block.image.alt }}" />
+					{{ function('wp_get_attachment_image', block.image.ID, 'full', false, {
+						'alt': block.image.alt,
+						'loading': 'lazy'
+					})|raw }}
 				{% endif %}
 			</section>
 			
@@ -51,7 +58,11 @@
                             <div class="info-box lg:relative overflow-hidden {{ item.box_alignment }}">
                                 {% set image = item.image %}
                                 {% if image %}
-                                    <img src="{{ image.url }}" alt="{{ image.alt }}" class="w-full h-auto object-cover rounded-3xl" />
+                                    {{ function('wp_get_attachment_image', image.ID, 'large', false, {
+                                        'class': 'w-full h-auto object-cover rounded-3xl',
+                                        'alt': image.alt,
+                                        'loading': 'lazy'
+                                    })|raw }}
                                 {% endif %}
                                 
                                 <div class="w-full lg:absolute lg:bottom-0 lg:w-[48%] bg-white lg:mx-6 lg:mb-6 p-6 lg:p-10 rounded-3xl lg:min-h-[250px] flex flex-col justify-between {{ item.box_alignment == 'right' ? 'lg:right-0' : 'lg:left-0' }}">
@@ -82,10 +93,10 @@
                 <div class="w-full lg:w-8/12 body-1 mt-0 lg:mt-8">
 				{{ block.paragraph }}</div>
                 </div>
-				<div class="font-ownerswide text-[20px] mb-7 font-bold">{{ block.carousel_heading }}</div>
+				<div class="font-ownerswide text-[20px] mb-7 pl-1 font-bold">{{ block.carousel_heading }}</div>
                 </div>
 				{% if block.carousel_item %}
-				<div class="victories-swiper-container relative ml-8 md:ml-12 2xl:ml-28">
+				<div class="victories-swiper-container relative pl-4">
 					<div class="swiper victories-swiper">
 						<div class="swiper-wrapper">
 							{# Output slides twice to ensure enough for loop mode #}
@@ -110,11 +121,11 @@
 						</div>
 					</div>
 
-					<div class="flex justify-end gap-6 mt-8 pr-8">
-						<button type="button" id="victories-prev" class="text-ash hover:text-fireweed transition text-3xl">
+					<div class="flex justify-end gap-4 mt-8 pr-8">
+						<button type="button" id="victories-prev" class="text-ash hover:text-fireweed transition text-2xl">
 							<i class="fa-regular fa-arrow-left"></i>
 						</button>
-						<button type="button" id="victories-next" class="text-ash hover:text-fireweed transition text-3xl">
+						<button type="button" id="victories-next" class="text-ash hover:text-fireweed transition text-2xl">
 							<i class="fa-regular fa-arrow-right"></i>
 						</button>
 					</div>
@@ -124,20 +135,25 @@
 			
 		{% elseif block.acf_fc_layout == 'cta' %}
 			<section class="cta bg-blue">
-            <div class="max-w-7xl mx-auto pt-20 pb-20 text-center">
-            <div class="w-full sm:w-8/12 md:w-6/12 lg:w-4/12 mx-auto">
-				<div class="font-ownersxxnarrow font-bold text-lemon text-[118px] leading-[118px] mb-4 text-center">{{ block.heading }}</div>
-				<div class="font-intertight font-bold text-ash text-[18px] max-auto px-8 text-left">{{ block.paragraph }}</div>
-				{% if block.button %}
-					<div class="mt-12">
-						<a href="{{ block.button.url }}" class="rounded-full text-center leading-[80px] font-ownerswide text-2xl font-bold bg-lemon text-ash hover:bg-ash hover:text-lemon transition py-6 px-10" target="{{ block.button.target }}">{{ block.button.title }}</a>
-					</div>
-				{% endif %}
-                </div></div>
+            <div class="max-w-7xl mx-auto pt-20 pb-20">
+				<div class="w-full sm:w-8/12 md:w-6/12 lg:w-5/12 xl:w-4/12 mx-auto">
+					<h2 class="font-ownersxxnarrow font-bold text-lemon text-[118px] leading-[118px] text-center mb-4">
+						{{ block.heading }}
+					</h2>
+					<p class="font-intertight font-bold text-ash text-[18px] text-left px-16 sm:px-12 md:px-12  xl:px-8">
+						{{ block.paragraph }}
+					</p>
+					{% if block.button %}
+						<div class="mt-8 text-center">
+							<a href="{{ block.button.url }}" class="rounded-full text-center leading-[80px] font-ownerswide text-2xl font-bold bg-lemon text-ash hover:bg-ash hover:text-lemon transition py-6 px-10" target="{{ block.button.target }}">{{ block.button.title }}</a>
+						</div>
+					{% endif %}
+				</div>
+            </div>
 			</section>
 			
 		{% elseif block.acf_fc_layout == 'news_section' %}
-			<section class="news-section py-20 px-4">
+			<section class="news-section py-20 px-16">
 				<div class="max-w-7xl mx-auto">
 					<div class="flex justify-between gap-10 mb-10">
 						<div class="w-4/12 font-ownerswide font-bold text-[60px] text-black flex items-baseline gap-4">
@@ -164,10 +180,14 @@
 								{% set thumbnail = function('get_the_post_thumbnail_url', post.ID, 'large') %}
 								<a href="{{ permalink }}" class="news-card bg-white flex flex-col group cursor-pointer">
 									{% if thumbnail %}
-										<img src="{{ thumbnail }}" alt="{{ post.post_title }}" class="w-full aspect-[1.65/1] object-cover rounded-3xl">
+									{{ function('wp_get_attachment_image', function('get_post_thumbnail_id', post.ID), 'large', false, {
+										'class': 'w-full aspect-[1.65/1] object-cover rounded-3xl',
+										'alt': post.post_title,
+										'loading': 'lazy'
+									})|raw }}
 									{% endif %}
 									<div class="p-8 flex flex-col flex-grow justify-between">
-										<h4 class="font-ownerswide font-bold text-[24px] leading-[32px] mb-4 text-ash group-hover:text-fireweed transition">
+										<h4 class="font-ownerswide font-bold text-[24px] leading-[32px] mb-4 text-ash group-hover:text-blue transition">
 											{{ post.post_title }}
 										</h4>
 										<span class="text-fireweed text-xl font-intertight border-b-2 border-b-fireweed font-bold group-hover:text-blue group-hover:border-b-blue transition inline-flex items-start self-start">

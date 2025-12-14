@@ -9,44 +9,51 @@
 	{% set background_image = block.background_image %}
 	{% if background_image %}
 		<div class="inset-0 z-0 aspect-[2.23/1]">
-			<img src="{{ background_image.url }}" alt="{{ background_image.alt }}" class="w-full h-full object-cover" />
+			{{ function('wp_get_attachment_image', background_image.ID, 'full', false, {
+				'class': 'w-full h-full object-cover',
+				'alt': background_image.alt
+			})|raw }}
 		</div>
 	{% endif %}
 	
 	<div class="absolute max-w-7xl z-10 text-white  px-4 mx-auto left-1/2 -translate-x-1/2 pb-4 md:pb-18 lg:pb-24">
 		<h1 class="text-lemon font-ownersxwide text-3xl md:text-4xl lg:text-6xl text-left font-bold">{{ block.top_heading }}</h1>
-		<h2 class="text-lemon text-[115px] leading-[96px] sm:text-[140px] sm:leading-[120px] md:text-[215px] md:leading-[190px] lg:text-[315px] lg:leading-[250px] text-left  font-ownersxxnarrow font-bold">{{ block.lower_heading }}</h2>
+		<h2 class="text-lemon text-[115px] leading-[96px] sm:text-[140px] sm:leading-[120px] md:text-[215px] md:leading-[190px] lg:text-[305px] lg:leading-[245px] text-left  font-ownersxxnarrow font-bold">{{ block.lower_heading }}</h2>
 	</div>
 </div>
 
         {% elseif block.acf_fc_layout == 'intro_text' %}
-            <div class="intro-text pt-20 pb-16 w-full mx-auto px-4 bg-ivory">
-               <div class="w-10/12 md:w-6/12 mx-auto ">
-                <h3 class="text-3xl font-bold mb-4 font-ownerswide">{{ block.heading }}</h3>
-                <div class="body-1 max-w-none">
+            <div class="intro-text py-12 md:py-20 w-full mx-auto bg-ivory">
+               <div class="container mx-auto px-8 md:px-4 max-w-4xl">
+                <h3 class="mb-6">{{ block.heading }}</h3>
+                <div class="body-1 text-ash">
                     {{ block.paragraph }}
                 </div>
                 </div>
             </div>
 
         {% elseif block.acf_fc_layout == 'info_boxes' %}
-            <div class="info-boxes pt-20 pb-12 px-4 w-full">
+            <div class="info-boxes pt-20 pb-12 px-8 md:px-4 w-full">
             <div class="max-w-7xl mx-auto">
                 <h2 class="text-blue mb-4 ml-8 md:ml-12 md:mb-12">{{ block.section_title }}</h2>
                 
                 {% if block.info_box %}
-                    <div class="grid grid-cols-1 gap-8 max-w-7xl mx-auto">
+                    <div class="grid grid-cols-1 gap-6 md:gap-4 max-w-7xl mx-auto">
                         {% for item in block.info_box %}
                             {% set link = item.link %}
                             <a href="{{ link ? link.url : '#' }}" {% if link and link.target %}target="{{ link.target }}"{% endif %} class="info-box xl:relative overflow-hidden {{ item.box_alignment }} group cursor-pointer">
                                 {% set image = item.image %}
                                 {% if image %}
-                                    <img src="{{ image.url }}" alt="{{ image.alt }}" class="w-full h-auto object-cover rounded-3xl" />
+                                    {{ function('wp_get_attachment_image', image.ID, 'full', false, {
+                                        'class': 'w-full h-auto object-cover rounded-3xl',
+                                        'alt': image.alt,
+                                        'loading': 'lazy'
+                                    })|raw }}
                                 {% endif %}
                                 
                                 <div class="w-full xl:absolute md:bottom-0 xl:w-[48%] bg-white md:mx-6 md:mb-6 p-6 md:p-10 rounded-3xl xl:min-h-[420px] flex flex-col xl:justify-between {{ item.box_alignment == 'right' ? 'md:right-0' : 'md:left-0' }}">
                                     <div>
-                                        <h4 class=" text-[30px] leading-[40px] md:text-[40px] md:leading-[50px] font-bold mb-6">{{ item.heading }}</h4>
+                                        <h3 class=" font-bold mb-3">{{ item.heading }}</h3>
                                         <div class="body-2">{{ item.paragraph }}</div>
                                     </div>
                                     

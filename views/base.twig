@@ -15,7 +15,7 @@
 		<div class=" mx-auto">
 			<header x-data="{ mobileOpen: false }" class="w-full ">
 			<div class="max-w-7xl mx-auto px-4">
-				<div class="relative flex items-center justify-between h-[75px]">
+				<div class="relative flex items-center justify-between h-[95px]">
 				
 					<!-- LOGO -->
 					{% set header_logo = function('get_field', 'header_logo', 'option') %}
@@ -33,7 +33,7 @@
 							{% if menu %}
 								{% for item in menu.items %}
 									<li class="{{ item.classes | join(' ') }}">
-										<a href="{{ item.link }}" class="text-ash font-intertight uppercase font-bold hover:text-fireweed transition {{ item.current ? 'text-fireweed' : '' }}">{{ item.title }}</a>
+										<a href="{{ item.link }}" class="text-ash text-[18px] font-intertight uppercase font-bold hover:text-fireweed transition {{ item.current ? 'text-fireweed' : '' }}">{{ item.title }}</a>
 									</li>
 								{% endfor %}
 							{% endif %}
@@ -99,13 +99,13 @@
 				{% endblock %}
 			</main>
 
-			<div class="w-full pt-20 pb-16 cta bg-depths">
-			<div class="max-w-screen-2xl mx-auto px-6 md:px-0">
+			<div class="w-full pt-20 pb-8 md:pb-16 cta bg-depths">
+			<div class="max-w-screen-2xl mx-auto px-8 md:px-0">
 <div class="flex flex-col lg:flex-row justify-around mx-auto gap-4 mb-12">
-<div class="w-full lg:w-5/12 mb-20 md:mb-0">{% set donate_box = function('get_field', 'donate_box', 'option') %}
+<div class="w-full lg:w-5/12 mb-20 lg:mb-0">{% set donate_box = function('get_field', 'donate_box', 'option') %}
 {% if donate_box %}
-	<div class="font-ownersxxnarrow font-bold text-lemon text-[75px] leading-[70px] md:text-[85px] md:leading-[90px] lg:text-[95px] lg:leading-[100px] xl:text-[100px] xl:leading-[118px] 2xl:text-[118px] 2xl:leading-[145px] text-center md:text-left mb-4 md:mb-0">{{ donate_box.donate_box_heading }}</div>
-	<div class="text-ivory font-intertight mb-12 md:mb-16 w-12/12 mx-auto">{{ donate_box.donate_box_paragraph }}</div>
+	<div class="font-ownersxxnarrow font-bold text-lemon text-[75px] leading-[70px] md:text-[85px] md:leading-[90px] lg:text-[95px] lg:leading-[100px] xl:text-[100px] xl:leading-[118px] 2xl:text-[118px] 2xl:leading-[145px] text-center md:text-center lg:text-left mb-4 md:mb-0">{{ donate_box.donate_box_heading }}</div>
+	<div class="text-ivory font-intertight mb-12 md:mb-16 w-12/12 md:w-10/12 mx-auto ">{{ donate_box.donate_box_paragraph }}</div>
 	{% if donate_box.donate_box_button %}
 		<div class="block mx-auto text-center mt-8"><a href="{{ donate_box.donate_box_button.url }}" class="rounded-full text-center leading-7 hover:bg-blue hover:text-white transition font-ownerswide text-xl md:text-2xl font-bold bg-lemon py-4 px-12 color-ash" target="{{ donate_box.donate_box_button.target }}">
 			{{ donate_box.donate_box_button.title }}
@@ -133,7 +133,7 @@
 			</div>
 
 			<footer class="w-full bg-ash pt-20 pb-16">
-			<div class="max-w-screen-xl mx-auto px-4 lg:px-0">
+			<div class="max-w-screen-xl mx-auto px-8 lg:px-0">
 				<div class="flex flex-col lg:flex-row">
 					<div class="w-full lg:w-4/12 mb-8 lg:mb-0">
 						{% set footer_logo = function('get_field', 'footer_logo', 'option') %}

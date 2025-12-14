@@ -14,7 +14,7 @@
   }
 
 	h1 {
-		@apply font-ownerswide font-bold text-[42px] leading-[48px] md:text-[60px] md:leading-[70px] lg:text-[60px] lg:leading-[68px];
+		@apply font-ownerswide font-bold text-[32px] leading-[42px] md:text-[60px] md:leading-[70px] lg:text-[60px] lg:leading-[68px];
 	}
 
 	h2 {
@@ -22,7 +22,7 @@
 	}
 
 	h3 {
-		@apply font-ownerswide font-bold text-[28px] leading-[35px] md:text-[40px] md:leading-[50px];
+		@apply font-ownerswide font-bold text-[24px] leading-[34px] md:text-[40px] md:leading-[50px];
 	}
 
 	h4 {
@@ -49,12 +49,12 @@
     /* body variants as classes (use <p class="body-1"> or .body-1 on any element) */
 		.body-1,
 	p.body-1, .body-1 p {
-		@apply font-intertight font-normal text-[18px] leading-[28px] lg:text-[28px] lg:leading-[45px];
+		@apply font-intertight text-ash font-normal text-[18px] leading-[28px] lg:text-[28px] lg:leading-[45px];
 	}
     
     .body-2,
 	p.body-2, .body-2 p {
-		@apply font-intertight font-normal text-[16px] leading-[26px] md:text-[16px] md:leading-[26px] lg:text-[18px] lg:leading-[28px];
+		@apply font-intertight text-ash font-normal text-[16px] leading-[26px] md:text-[16px] md:leading-[26px] lg:text-[18px] lg:leading-[28px];
 	}
 
 	 .body-3,
@@ -67,11 +67,15 @@
 }
 
 li.donate-nav-btn a {
-    @apply block py-4 px-5 text-ash hover:text-white w-full h-full;
+    @apply block py-4 px-6 text-ash hover:text-white w-full h-full;
 }
 
 .current-menu-item a, .current-menu-item a:hover {
-@apply text-fireweed underline; 
+@apply text-fireweed border-b-[1.5px] border-fireweed ; 
+}
+
+.donate-nav-btn.current-menu-item a, .donate-nav-btn.current-menu-item a:hover {
+@apply border-b-0 text-ash;
 }
 
 /* Mobile Menu Styles */
@@ -80,7 +84,7 @@ li.donate-nav-btn a {
 }
 
 .mobile-menu .current-menu-item a {
-    @apply text-fireweed;
+    @apply text-fireweed border-b-0;
 }
 
 

@@ -10,17 +10,17 @@
 	<section class="hero-section relative w-full">
 	{# Background Image #}
 	{% if block.background_image %}
-		<img 
-			src="{{ block.background_image.url }}" 
-			alt="{{ block.background_image.alt }}" 
-			class="w-full h-auto object-cover"
-		/>
+		{{ function('wp_get_attachment_image', block.background_image.ID, 'full', false, {
+			'class': 'w-full h-auto object-cover',
+			'alt': block.background_image.alt,
+			'fetchpriority': 'high'
+		})|raw }}
 	{% endif %}
 	
 	{# Centered Heading Overlay #}
 	{% if block.heading %}
 		<div class="absolute inset-0 flex items-start justify-center pt-8">
-			<h2 class="text-lemon lg:text-[225px] xl:text-[275px] 2xl:text-[315px] text-center leading-[250px] font-ownersxxnarrow font-bold">
+			<h2 class="text-lemon text-[100px] leading-[60px] sm:text-[140px] sm:leading-[90px] md:text-[150px] md:leading-[100px] lg:text-[225px] xl:text-[275px] 2xl:text-[315px] text-center lg:leading-[250px] font-ownersxxnarrow font-bold">
 				{{ block.heading }}
 			</h2>
 		</div>
@@ -29,65 +29,113 @@
 	{# Left-side Overlay Image #}
 	{% if block.overlay_image %}
 		<div class="absolute inset-0 flex items-end justify-start pl-8">
-			<img 
-				src="{{ block.overlay_image.url }}" 
-				alt="{{ block.overlay_image.alt }}" 
-				class="w-1/2 h-auto"
-			/>
+			{{ function('wp_get_attachment_image', block.overlay_image.ID, 'full', false, {
+				'class': 'w-1/2 h-auto',
+				'alt': block.overlay_image.alt
+			})|raw }}
 		</div>
 	{% endif %}
 </section>
 	
 {% elseif block.acf_fc_layout == 'intro_text' %}
-			<section class="intro-text bg-ivory">
-             <div class=" max-w-7xl mx-auto pt-12"><img src="{{ function('get_template_directory_uri') }}/resources/images/home-hero-icon.svg" alt="News" class="w-12 h-12 mt-2">
+			<section class="intro-text bg-ivory px-8 md:px-0">
+             <div class=" max-w-7xl mx-auto pt-8 md:pt-12"><img src="{{ function('get_template_directory_uri') }}/resources/images/home-hero-icon.svg" alt="News" class="w-12 h-12 mt-2">
  </div>
-				<div class="flex max-w-7xl gap-8 justify-between mx-auto pb-12 pt-1">
-                <div class="w-6/12">
+				<div class="flex flex-col md:flex-row max-w-7xl gap-8 justify-between mx-auto pb-8 md:pb-12 pt-1">
+                <div class="w-full md:w-6/12">
                               <h1>{{ block.heading }}</h1></div>
-				<div class="w-6/12 body-1">
+				<div class="w-full md:w-6/12 body-1 ">
                 {{ block.paragraph }}</div>
                 </div>
 			</section>
 			
 		{% elseif block.acf_fc_layout == 'video' %}
-			<section class="video-section w-full mx-auto pt-10 pb-8">
+			<section class="video-section w-full mx-auto pt-10 pb-8 px-8 md:px-0">
 				<div class="rounded-3xl max-w-7xl overflow-hidden mx-auto">
 					{{ block.video_embed_code|raw }}
 				</div>
 			</section>
 			
 		{% elseif block.acf_fc_layout == 'three_column_info_boxes' %}
-	<section class="three-column-info-boxes pt-20 pb-12 px-4 w-full">
-		<div class="max-w-7xl  mx-auto ">
-			<h2 class="text-blue ml-12 mb-12">{{ block.section_heading }}</h2>
+	<section class="three-column-info-boxes pt-8 md:pt-20 pb-12 px-4 w-full">
+		<div class="max-w-7xl mx-auto">
+			<h2 class="text-blue ml-12 mb-6 md:mb-12">{{ block.section_heading }}</h2>
 			
 			{% if block.info_box %}
-				<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+				{# Desktop: Grid layout #}
+				<div class="hidden lg:grid grid-cols-3 gap-4">
 					{% for box in block.info_box %}
 						<div class="info-box flex flex-col">
 							{% if box.heading_above_image %}
-								<h3 class="text-xl font-semibold mb-4 text-ash pl-12" >
+								<h3 class="text-xl font-semibold mb-4 text-ash pl-12">
 									{{ box.heading_above_image }}
 								</h3>
 							{% endif %}
 							
 							<div class="relative rounded-3xl overflow-hidden group">
 								{% if box.image %}
-									<img src="{{ box.image.url }}" alt="{{ box.image.alt }}" class="w-full h-auto object-cover" />
-									{# Optional dark overlay for better text readability #}
+									{{ function('wp_get_attachment_image', box.image.ID, 'large', false, {
+										'class': 'w-full h-auto object-cover',
+										'alt': box.image.alt,
+										'loading': 'lazy'
+									})|raw }}
 									<div class="absolute inset-0 bg-black bg-opacity-10"></div>
 								{% endif %}
 								
 								<div class="absolute inset-0 p-6 flex flex-col justify-end">
-									<h4 class="text-[40px] font-bold mb-3 pl-6 {{ box.heading_and_box_color == 'lemon' ? 'text-lemon font-ownersnarrow text-[90px] mb-20 leading-[90px]' : 'text-white' }}">
+									<h4 class="text-[40px] leading-[48px] font-bold mb-6 pl-6 {{ box.heading_and_box_color == 'lemon' ? 'text-lemon font-ownersnarrow text-[90px] mb-20 leading-[90px]' : 'text-white' }}">
 										{{ box.heading }}
 									</h4>
-									<div class="{{ box.heading_and_box_color == 'lemon' ? 'bg-lemon' : 'bg-white' }} px-8 py-4 rounded-2xl"><p class="body-2 pb-0 text-ash">{{ box.paragraph }}</p></div>
+									<div class="{{ box.heading_and_box_color == 'lemon' ? 'bg-lemon' : 'bg-white' }} px-8 py-4 rounded-2xl min-h-[120px] flex items-start"><p class="body-2 pb-0 text-ash">{{ box.paragraph }}</p></div>
 								</div>
 							</div>
 						</div>
 					{% endfor %}
+				</div>
+				
+				{# Mobile/Tablet: Swiper layout #}
+				<div class="lg:hidden relative px-8">
+					<div class="swiper info-boxes-swiper">
+						<div class="swiper-wrapper">
+							{% for box in block.info_box %}
+								<div class="swiper-slide">
+									<div class="info-box flex flex-col px-2">
+										{% if box.heading_above_image %}
+											<h3 class="text-xl font-semibold mb-4 text-ash pl-4 md:pl-12">
+												{{ box.heading_above_image }}
+											</h3>
+										{% endif %}
+										
+										<div class="relative rounded-3xl overflow-hidden group">
+											{% if box.image %}
+												{{ function('wp_get_attachment_image', box.image.ID, 'large', false, {
+													'class': 'w-full h-auto object-cover',
+													'alt': box.image.alt,
+													'loading': 'lazy'
+												})|raw }}
+												<div class="absolute inset-0 bg-black bg-opacity-10"></div>
+											{% endif %}
+											
+											<div class="absolute inset-0 p-6 flex flex-col justify-end">
+												<h4 class=" font-bold mb-3 pl-6 {{ box.heading_and_box_color == 'lemon' ? 'text-lemon text-[70px] leading-[80px] md:text-[60px] md:leading-[60px] font-ownersnarrow  mb-20' : 'text-white text-[34px] leading-[37px] md:text-[40px] md:leading-[48px]' }}">
+													{{ box.heading }}
+												</h4>
+												<div class="{{ box.heading_and_box_color == 'lemon' ? 'bg-lemon' : 'bg-white' }} px-8 py-4 rounded-2xl"><p class="body-2 pb-0 text-ash">{{ box.paragraph }}</p></div>
+											</div>
+										</div>
+									</div>
+								</div>
+							{% endfor %}
+						</div>
+					</div>
+					
+					{# Navigation arrows #}
+					<button id="info-boxes-prev" class="absolute left-0 top-1/2 -ml-3 -translate-y-1/2 z-10 w-10 h-10 flex items-center justify-center  ">
+						<i class="fa-solid fa-chevron-left text-ash hover:text-fireweed transition"></i>
+					</button>
+					<button id="info-boxes-next" class="absolute right-0 top-1/2 -mr-3 -translate-y-1/2 z-10 w-10 h-10  flex items-center justify-center  ">
+						<i class="fa-solid fa-chevron-right text-ash hover:text-fireweed transition"></i>
+					</button>
 				</div>
 			{% endif %}
 		</div>
@@ -95,27 +143,50 @@
 			
 		{% elseif block.acf_fc_layout == 'priority_campaign' %}
 			<section class="priority-campaign relative w-full overflow-hidden">
-				{% set background_image = block.background_image %}
-				{% if background_image %}
-					<img src="{{ background_image.url }}" alt="{{ background_image.alt }}" class="w-full h-auto block" />
-				{% endif %}
-				
-				{# Section heading at top #}
-				<div class="absolute top-0 left-0 right-0 pt-12 px-4">
-					<div class="max-w-7xl mx-auto">
-						<div class="flex items-start gap-4 ml-6">
-							<img src="{{ function('get_template_directory_uri') }}/resources/images/priority-icon.svg" alt="" class="w-12 h-12 mt-2">
-							<h1 class="text-ash">{{ block.section_heading }}</h1>
+				<div class="relative">
+					{% set background_image = block.background_image %}
+					{% if background_image %}
+						{{ function('wp_get_attachment_image', background_image.ID, 'full', false, {
+							'class': 'w-full h-auto block',
+							'alt': background_image.alt,
+							'loading': 'lazy'
+						})|raw }}
+					{% endif %}
+					
+					{# Section heading at top #}
+					<div class="absolute bottom-8 md:top-0 left-0 right-0 pt-12 px-4">
+						<div class="max-w-7xl mx-auto">
+							<div class="flex items-center md:items-start gap-4 ml-6">
+								<img src="{{ function('get_template_directory_uri') }}/resources/images/priority-icon.svg" alt="" class="w-12 h-12 md:mt-2">
+								<h1 class="text-white md:text-ash">{{ block.section_heading }}</h1>
+							</div>
+						</div>
+					</div>
+					
+					{# White box - absolute on lg+, static on md and below #}
+					<div class="hidden lg:block absolute bottom-0 left-0 right-0 px-4">
+						<div class="max-w-7xl mx-auto">
+							<div class="w-[48%] bg-white mx-6 mb-10 p-12 rounded-3xl min-h-[420px] flex flex-col justify-between">
+								<div>
+									<h3 class=" text-ash mb-4">{{ block.box_heading }}</h3>
+									<div class="body-2 text-ash mb-8">{{ block.box_paragraph }}</div>
+								</div>
+								{% if block.button %}
+									<div>
+										<a href="{{ block.button.url }}" target="{{ block.button.target }}" class="rounded-full text-center leading-7 hover:bg-blue hover:text-white transition font-ownerswide text-xl md:text-2xl font-bold bg-lemon py-4 px-12 color-ash">{{ block.button.title }}</a>
+									</div>
+								{% endif %}
+							</div>
 						</div>
 					</div>
 				</div>
 				
-				{# White box at bottom left #}
-				<div class="absolute bottom-0 left-0 right-0 px-4">
+				{# White box below image on md and smaller #}
+				<div class="lg:hidden px-4 py-2 md:py-8">
 					<div class="max-w-7xl mx-auto">
-						<div class="w-[48%] bg-white mx-6 mb-10 p-12 rounded-3xl min-h-[420px] flex flex-col justify-between">
+						<div class="bg-white p-8 rounded-3xl flex flex-col">
 							<div>
-								<h3 class=" text-ash mb-4">{{ block.box_heading }}</h3>
+								<h3 class="text-ash mb-4">{{ block.box_heading }}</h3>
 								<div class="body-2 text-ash mb-8">{{ block.box_paragraph }}</div>
 							</div>
 							{% if block.button %}
@@ -129,12 +200,15 @@
 			</section>
 			
 		{% elseif block.acf_fc_layout == 'news_section' %}
-			<section class="news-section py-20 px-4">
+			<section class="news-section py-12 md:py-20 px-8 md:px-4">
 				<div class="max-w-7xl mx-auto">
 					<div class="flex justify-between gap-10 mb-10">
-						<div class="font-ownerswide font-bold text-[60px] text-black flex items-start gap-4">
+						<div class="font-ownerswide font-bold text-[42px] md:text-[60px] text-black flex items-center gap-4">
 							{% if block.heading_icon %}
-								<img src="{{ block.heading_icon.url }}" alt="{{ block.heading_icon.alt }}" class="w-12 h-12 mt-2">
+								{{ function('wp_get_attachment_image', block.heading_icon.ID, 'thumbnail', false, {
+									'class': 'w-11 h-11',
+									'alt': block.heading_icon.alt
+								})|raw }}
 							{% endif %}
 							{{ block.section_heading }}
 						</div>
@@ -149,24 +223,28 @@
 					}) %}
 					
 					{% if recent_posts %}
-						<div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+						<div class="grid grid-cols-1 md:grid-cols-2 gap-6">
 							{% for post in recent_posts %}
 								{% set permalink = function('get_permalink', post.ID) %}
 								{% set thumbnail = function('get_the_post_thumbnail_url', post.ID, 'large') %}
-								<a href="{{ permalink }}" class="news-card bg-white flex flex-col group cursor-pointer">
+								<a href="{{ permalink }}" class="news-card bg-white flex flex-col cursor-pointer">
 									{% if thumbnail %}
-										<img src="{{ thumbnail }}" alt="{{ post.post_title }}" class="w-full aspect-[1.65/1] object-cover rounded-3xl">
+									{{ function('wp_get_attachment_image', function('get_post_thumbnail_id', post.ID), 'large', false, {
+										'class': 'w-full aspect-[1.65/1] object-cover rounded-3xl',
+										'alt': post.post_title,
+										'loading': 'lazy'
+									})|raw }}
 									{% endif %}
 									<div class="p-8 flex flex-col flex-grow justify-between">
 										<div>
-											<h4 class="font-ownerswide font-bold text-[24px] leading-[32px] mb-4 text-ash group-hover:text-fireweed transition">
+											<h4 class="font-ownerswide font-bold text-[30px] leading-[32px] mb-6 text-ash hover:text-blue transition">
 												{{ post.post_title }}
 											</h4>
 											<p class="body-2 text-ash mb-4">
 												{{ post.post_excerpt ?: function('wp_trim_words', post.post_content, 25) }}
 											</p>
 										</div>
-										<span class="text-fireweed text-xl font-intertight border-b-2 border-b-fireweed font-bold group-hover:text-blue group-hover:border-b-blue transition inline-flex items-start self-start">
+										<span class="text-fireweed text-xl font-intertight border-b-2 border-b-fireweed font-bold hover:text-blue hover:border-b-blue transition inline-flex items-start self-start">
 											READ MORE<i class="fa-sharp fa-solid fa-arrow-up-right text-[15px] ml-1 mt-[5px]"></i>
 										</span>
 									</div>
